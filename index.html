@@ -1,0 +1,108 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">⛅ WeatherBoard</div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-view="dashboard">Dashboard</a>
+            <a href="#" class="nav-link" data-view="history">Search History</a>
+        </div>
+    </nav>
+
+    <!-- Dashboard View -->
+    <div id="view-dashboard" class="view active">
+        <div class="dashboard-grid">
+
+            <!-- Main Weather Panel -->
+            <main class="main-panel">
+                <section class="search-section">
+                    <form id="searchForm" novalidate>
+                        <label for="cityInput">Search for a city</label>
+                        <div class="search-row">
+                            <input type="text" id="cityInput" name="city" placeholder="e.g. Cairo, London, Tokyo" autocomplete="off" required>
+                            <button type="submit">Search</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section id="currentWeather" class="current-weather hidden">
+                    <div class="weather-top">
+                        <div class="weather-info">
+                            <h2 id="cityName"></h2>
+                            <p id="weatherDesc" class="weather-desc"></p>
+                            <p id="tempDisplay" class="temp-display"></p>
+                            <p id="feelsLike" class="feels-like"></p>
+                        </div>
+                        <div class="weather-icon-wrap">
+                            <img id="weatherIcon" src="" alt="Weather condition icon">
+                        </div>
+                    </div>
+                    <div class="weather-details">
+                        <div class="detail-item"><span>💧 Humidity</span><strong id="humidity"></strong></div>
+                        <div class="detail-item"><span>💨 Wind</span><strong id="wind"></strong></div>
+                        <div class="detail-item"><span>🌡 Min/Max</span><strong id="minmax"></strong></div>
+                    </div>
+                </section>
+
+                <section id="forecastSection" class="forecast-section hidden">
+                    <h3>5-Day Forecast</h3>
+                    <div class="forecast-scroll">
+                        <table id="forecastTable" class="forecast-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Icon</th>
+                                    <th>Condition</th>
+                                    <th>Temp (°C)</th>
+                                    <th>Humidity</th>
+                                </tr>
+                            </thead>
+                            <tbody id="forecastBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="forecast-cards" id="forecastCards"></div>
+                </section>
+
+                <div id="errorMsg" class="error-msg hidden"></div>
+                <div id="loadingSpinner" class="spinner hidden">Loading...</div>
+            </main>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>Saved Cities</h3>
+                <ul id="savedCities" class="saved-list"></ul>
+                <p id="noSaved" class="no-saved">No saved cities yet.</p>
+            </aside>
+
+        </div>
+    </div>
+
+    <!-- History View -->
+    <div id="view-history" class="view">
+        <div class="history-container">
+            <h2>Search History</h2>
+            <ul id="historyList" class="history-list"></ul>
+            <p id="noHistory" class="no-saved">No search history yet.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

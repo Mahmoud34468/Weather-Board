@@ -1,0 +1,17 @@
+
+
+CREATE DATABASE IF NOT EXISTS weather CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE weather;
+
+CREATE TABLE IF NOT EXISTS cities (
+    id   INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    UNIQUE KEY unique_city (name)
+);
+
+CREATE TABLE IF NOT EXISTS search_history (
+    id          INT AUTO_INCREMENT PRIMARY KEY,
+    name        VARCHAR(100) NOT NULL,
+    searched_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
